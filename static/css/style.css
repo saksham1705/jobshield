@@ -1,0 +1,631 @@
+
+/* =====================================
+   1. GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f7fc;
+    color: #182338;
+}
+
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    min-height: 75px;
+    background: #101c32;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.brand-icon {
+    background: #3679ed;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+
+.nav-label {
+    font-size: 13px;
+    color: #b8c7df;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #b8c7df;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+}
+
+
+/* =====================================
+   3. MAIN CONTAINER
+===================================== */
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 22px;
+}
+
+
+/* =====================================
+   4. HOMEPAGE HERO
+===================================== */
+
+.hero {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #3477e8;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    color: #17243b;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #3477e8;
+}
+
+.hero p {
+    color: #69768a;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: auto;
+}
+
+
+/* =====================================
+   5. ANALYSIS AND RESULT CARDS
+===================================== */
+
+.analysis-card,
+.result-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(25, 45, 80, 0.05);
+    margin-bottom: 25px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.card-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.card-heading p {
+    color: #8490a2;
+    font-size: 13px;
+}
+
+.ai-tag {
+    font-size: 10px;
+    color: #3477e8;
+    background: #edf4ff;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-weight: 750;
+}
+
+
+/* =====================================
+   6. FORM ELEMENTS
+===================================== */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #fcfdff;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #3477e8;
+    box-shadow: 0 0 0 3px rgba(52, 119, 232, 0.1);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.large-input {
+    min-height: 160px;
+}
+
+
+/* =====================================
+   7. ANALYSE BUTTON
+===================================== */
+
+.analyse-button {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    background: #286ce0;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.analyse-button:hover {
+    background: #1956bd;
+}
+
+
+/* =====================================
+   8. PREDICTION RESULT
+===================================== */
+
+.result-card {
+    border-top: 4px solid #3477e8;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.result-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #7d899b;
+    font-weight: 750;
+}
+
+.status {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.fraud {
+    color: #c03939;
+    background: #fff0f0;
+}
+
+.status.legitimate {
+    color: #16804a;
+    background: #eaf8ef;
+}
+
+.result-card h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    color: #68758a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.score-box {
+    margin: 24px 0;
+    padding: 19px;
+    background: #f3f6fb;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score-box span {
+    font-size: 13px;
+    color: #65728a;
+}
+
+.score-box strong {
+    font-size: 25px;
+    color: #286ce0;
+}
+
+.score-box small {
+    color: #8290a3;
+    font-size: 11px;
+}
+
+.result-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.result-description {
+    margin-bottom: 15px;
+}
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.keyword {
+    background: #edf3ff;
+    color: #2861bc;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   9. ERROR MESSAGE
+===================================== */
+
+.error-message {
+    background: #fff0f0;
+    color: #bd3434;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   10. HISTORY PAGE HERO
+===================================== */
+
+.history-hero {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.history-hero h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    color: #17243b;
+    margin-bottom: 15px;
+}
+
+.history-hero h1 span {
+    color: #3477e8;
+}
+
+.history-hero p {
+    color: #69768a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   11. HISTORY CARD
+===================================== */
+
+.history-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(25, 45, 80, 0.05);
+    margin-bottom: 25px;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.history-heading p {
+    color: #8490a2;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   12. HISTORY ACTION BUTTON
+===================================== */
+
+.back-button {
+    display: inline-block;
+    background: #286ce0;
+    color: white;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #1956bd;
+}
+
+
+/* =====================================
+   13. HISTORY TABLE
+===================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table th {
+    background: #f3f6fb;
+    color: #68758a;
+    font-size: 11px;
+    font-weight: 750;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 12px;
+    color: #526078;
+    vertical-align: top;
+}
+
+.history-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =====================================
+   14. JOB DETAILS
+===================================== */
+
+.job-details {
+    min-width: 170px;
+    max-width: 250px;
+}
+
+.job-details summary {
+    color: #286ce0;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.job-full-details {
+    background: #f7f9fd;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    min-width: 220px;
+}
+
+.job-full-details h4 {
+    font-size: 12px;
+    margin: 12px 0 5px;
+    color: #182338;
+}
+
+.job-full-details h4:first-child {
+    margin-top: 0;
+}
+
+.job-full-details p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #69768a;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   15. HISTORY STATUS LABELS
+===================================== */
+
+.history-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.history-status.fraud {
+    background: #fff0f0;
+    color: #c03939;
+}
+
+.history-status.legitimate {
+    background: #eaf8ef;
+    color: #16804a;
+}
+
+
+/* =====================================
+   16. HISTORY DECISION SCORE AND DATE
+===================================== */
+
+.decision-score {
+    font-weight: 700;
+    color: #286ce0 !important;
+    white-space: nowrap;
+}
+
+.date-cell {
+    min-width: 145px;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   17. EMPTY HISTORY STATE
+===================================== */
+
+.empty-history {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.empty-history h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.empty-history p {
+    color: #8490a2;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+/* =====================================
+   18. FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #7e8ba0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer small {
+    font-size: 11px;
+}
+
+
+/* =====================================
+   19. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .nav-label {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .history-hero h1 {
+        font-size: 32px;
+    }
+
+    .analysis-card,
+    .result-card {
+        padding: 22px;
+    }
+
+    .history-card {
+        padding: 18px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | JobShield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">J</span>
+        <span>JobShield</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}" class="nav-link">
+            Analyse Job
+        </a>
+
+        <a href="{{ url_for('history') }}" class="nav-link active">
+            History
+        </a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <section class="history-hero">
+
+        <div class="eyebrow">JOB ANALYSIS RECORDS</div>
+
+        <h1>Prediction <span>History</span></h1>
+
+        <p>
+            View and search previously analysed job advertisements
+            and their machine learning predictions.
+        </p>
+
+    </section>
+
+
+    <section class="history-card">
+
+        <div class="history-heading">
+
+            <div>
+                <h2>Previous Analyses</h2>
+
+                <p>
+                    Total records: <strong>{{ records|length }}</strong>
+                </p>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="back-button">
+                + Analyse New Job
+            </a>
+
+        </div>
+
+
+        {% if records %}
+
+        <div class="history-search">
+            <input
+                type="search"
+                id="historySearch"
+                placeholder="Search by job title or prediction..."
+                aria-label="Search analysis history"
+            >
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="history-table" id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Job Details</th>
+                        <th>Prediction</th>
+                        <th>Decision Score</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr class="history-row">
+
+                        <td>#{{ record['id'] }}</td>
+
+                        <td class="job-details">
+
+                            <details>
+
+                                <summary>
+                                    {{ record['title'] }}
+                                </summary>
+
+                                <div class="job-full-details">
+
+                                    <h4>Company Profile</h4>
+                                    <p>{{ record['company_profile'] or 'Not provided' }}</p>
+
+                                    <h4>Job Description</h4>
+                                    <p>{{ record['description'] or 'Not provided' }}</p>
+
+                                    <h4>Requirements</h4>
+                                    <p>{{ record['requirements'] or 'Not provided' }}</p>
+
+                                    <h4>Benefits</h4>
+                                    <p>{{ record['benefits'] or 'Not provided' }}</p>
+
+                                </div>
+
+                            </details>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if record['prediction'] == 'Potentially Fraudulent' %}
+
+                            <span class="history-status fraud">
+                                Fraudulent
+                            </span>
+
+                            {% else %}
+
+                            <span class="history-status legitimate">
+                                Legitimate
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="decision-score">
+
+                            {% if record['decision_score'] is not none %}
+                                {{ "%.4f"|format(record['decision_score']) }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="date-cell">
+                            {{ record['created_at'] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div id="noSearchResults" class="empty-search" hidden>
+                No matching analysis records found.
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+
+            <div class="empty-icon">📋</div>
+
+            <h3>No Analysis History Yet</h3>
+
+            <p>
+                Your analysed job postings will appear here.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="back-button">
+                Analyse Your First Job
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            JobShield © 2026 |
+            Machine Learning-Based Job Fraud Detection
+        </p>
+
+        <small>
+            Predictions are automated assessments and should not
+            be treated as definitive proof of fraud or legitimacy.
+        </small>
+
+    </footer>
+
+</main>
+
+
+<script>
+    const searchInput = document.getElementById("historySearch");
+    const historyRows = document.querySelectorAll(".history-row");
+    const noResults = document.getElementById("noSearchResults");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            historyRows.forEach(function (row) {
+
+                const rowText = row.innerText.toLowerCase();
+
+                const matches = rowText.includes(searchValue);
+
+                row.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            noResults.hidden = visibleCount !== 0;
+
+        });
+
+    }
+</script>
+
+</body>
+</html>

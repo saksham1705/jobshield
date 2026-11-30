@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobShield | Job Fraud Detection</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="brand">
+        <span class="brand-icon">J</span>
+        <span>JobShield</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('home') }}" class="nav-link active">
+            Analyse Job
+        </a>
+
+        <a href="{{ url_for('history') }}" class="nav-link">
+            History
+        </a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">INTELLIGENT JOB SECURITY</div>
+
+        <h1>
+            Is this job offer<br>
+            <span>really legitimate?</span>
+        </h1>
+
+        <p>
+            Analyse online job advertisements using
+            machine learning and natural language processing.
+            Identify potentially fraudulent postings before applying.
+        </p>
+
+    </section>
+
+
+    <section class="analysis-card">
+
+        <div class="card-heading">
+
+            <div>
+                <h2>Analyse a Job Posting</h2>
+                <p>Enter the advertisement details below.</p>
+            </div>
+
+            <span class="ai-tag">ML ANALYSIS</span>
+
+        </div>
+
+
+        {% if error %}
+
+        <div class="error-message">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Job Title *</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="e.g. Data Entry Executive"
+                    value="{{ request.form.get('title', '') }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Company Profile</label>
+
+                <textarea
+                    name="company_profile"
+                    placeholder="Enter company information..."
+                >{{ request.form.get('company_profile', '') }}</textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Job Description *</label>
+
+                <textarea
+                    name="description"
+                    class="large-input"
+                    placeholder="Paste the complete job description..."
+                    required
+                >{{ request.form.get('description', '') }}</textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Job Requirements</label>
+
+                <textarea
+                    name="requirements"
+                    placeholder="Enter job requirements..."
+                >{{ request.form.get('requirements', '') }}</textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Benefits</label>
+
+                <textarea
+                    name="benefits"
+                    placeholder="Enter salary benefits or other perks..."
+                >{{ request.form.get('benefits', '') }}</textarea>
+
+            </div>
+
+
+            <button type="submit" class="analyse-button">
+                Analyse Job Advertisement →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    {% if result %}
+
+    <section class="result-card">
+
+        <div class="result-header">
+
+            <span class="result-label">ANALYSIS RESULT</span>
+
+            <span class="status {{ result.status }}">
+                {{ result.result }}
+            </span>
+
+        </div>
+
+
+        <h2>{{ result.result }}</h2>
+
+        <p>{{ result.explanation }}</p>
+
+
+        <div class="score-box">
+
+            <span>SVM Decision Score</span>
+
+            <strong>{{ result.decision_score }}</strong>
+
+            <small>
+                Raw model score, not a probability percentage.
+            </small>
+
+        </div>
+
+
+        <h3>Influential Text Features</h3>
+
+        <p class="result-description">
+            These words or phrases had the strongest influence
+            on the model's decision.
+        </p>
+
+
+        <div class="keyword-list">
+
+            {% for item in result.influential_terms %}
+
+            <span class="keyword">
+                {{ item.word }}
+            </span>
+
+            {% else %}
+
+            <span>No influential text features found.</span>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <footer>
+
+        <p>
+            JobShield © 2026 |
+            Machine Learning-Based Job Fraud Detection
+        </p>
+
+        <small>
+            Predictions are automated assessments and should not
+            be treated as definitive proof of fraud or legitimacy.
+        </small>
+
+    </footer>
+
+</main>
+
+</body>
+</html>
